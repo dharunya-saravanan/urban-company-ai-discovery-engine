@@ -1,0 +1,90 @@
+{
+  "info": {
+    "_postman_id": "5216c312-4b9b-4c10-8d8c-c09894fbbf3c",
+    "name": "Urban Company AI Discovery Engine",
+    "description": "### Urban Company AI Discovery Engine – Testing Collection\n\nThis collection allows reviewers to test an AI-powered customer feedback analysis workflow.\n\n**How it works:**\n\n1. Submit customer feedback through a POST request.\n    \n2. Make receives the feedback and processes it using an AI prompt.\n    \n3. The AI classifies customer intent, post-service behaviour, repeat-booking signals, retention barriers and unmet needs.\n    \n4. Structured results are parsed and stored in Google Sheets.\n    \n\n**Testing instructions:**\n\n- Select a test request.\n    \n- Click Send.\n    \n- Check the execution in Make.\n    \n- Inspect the corresponding output in Google Sheets.\n    \n\n**Note:** Feedback is submitted manually. The workflow does not autonomously crawl websites or collect reviews.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57430257",
+    "_collection_link": "https://go.postman.co/collection/57430257-5216c312-4b9b-4c10-8d8c-c09894fbbf3c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 – Confirmed Repeat Booking",
+      "item": [
+        {
+          "name": "TC01 – Confirmed Repeat Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": \"Reddit\",\n  \"source_url\": \"https://example.com/sample-review\",\n  \"service_category\": \"AC Service\",\n  \"review_text\": \"I booked AC servicing through Urban Company. A few weeks later, I booked another service through the platform.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://hook.eu1.make.com/4xfrjy4oddym0u9udw1n935pgoij7kd3",
+              "protocol": "https",
+              "host": [
+                "hook",
+                "eu1",
+                "make",
+                "com"
+              ],
+              "path": [
+                "4xfrjy4oddym0u9udw1n935pgoij7kd3"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 – No Repeat Booking",
+      "item": [
+        {
+          "name": "TC02 – No Repeat Booking",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 – Warranty Revisit (Not Repeat)",
+      "item": [
+        {
+          "name": "TC03 – Warranty Revisit",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "make_webhook_url",
+      "value": "PASTE_YOUR_MAKE_WEBHOOK_URL_HERE"
+    }
+  ]
+}
